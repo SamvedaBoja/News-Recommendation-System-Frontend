@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+* {
+  border-color: #e2e8f0;
+}
+
+body {
+  margin: 0;
+  background-color: #f8f9fc;
+  color: #0f172a;
+}
