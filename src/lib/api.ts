@@ -51,11 +51,13 @@ export async function getCategories(): Promise<{ categories: string[] }> {
 
 export async function getRecommendations(
   userId  : string,
-  topK    : number = 10,
-  category: string = ""
+  topK    : number  = 10,
+  category: string  = "",
+  diverse : boolean = false
 ): Promise<{ user_id: string; recommendations: Recommendation[] }> {
   const params = new URLSearchParams({ top_k: topK.toString() });
   if (category) params.append("category", category);
+  if (diverse)  params.append("diverse",  "true");
   const res = await fetch(`${API_BASE}/recommend/${userId}?${params}`);
   if (!res.ok) {
     const err = await res.json();
