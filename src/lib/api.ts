@@ -94,6 +94,66 @@ export async function getTrending(
   return res.json();
 }
 
+// ── Live / Real-time types ────────────────────────────────────────────────────
+
+export interface LiveArticle {
+  news_id     : string;
+  title       : string;
+  category    : string;
+  abstract    : string;
+  source      : string;
+  url         : string;
+  published_at: string;
+  trend_score : number;
+}
+
+export interface LiveRecommendation extends LiveArticle {
+  final_score    : number;
+  semantic_score : number;
+  kg_score       : number;
+  explanation    : string;
+}
+
+export interface LiveStats {
+  live_articles: number;
+  last_updated : string;
+}
+
+export async function getLiveRecommendations(
+  interests: string,
+  topK     : number = 10,
+  category : string = ""
+): Promise<{ interests: string[]; recommendations: LiveRecommendation[] }> {
+  const params = new URLSearchParams({ interests, top_k: topK.toString() });
+  if (category) params.append("category", category);
+  const res = await fetch(`${API_BASE}/live/recommend?${params}`);
+  if (!res.ok) {
+    const err = await res.json();
+    throw new Error(err.detail ?? "Failed to fetch live recommendations");
+  }
+  return res.json();
+}
+
+export async function getLiveTrending(
+  topK: number = 10
+): Promise<{ trending: LiveArticle[] }> {
+  const res = await fetch(`${API_BASE}/live/trending?top_k=${topK}`);
+  if (!res.ok) throw new Error("Failed to fetch live trending");
+  return res.json();
+}
+
+export async function refreshLiveNews(): Promise<{ status: string; article_count: number }> {
+  const res = await fetch(`${API_BASE}/live/refresh`, { method: "POST" });
+  if (!res.ok) throw new Error("Failed to refresh live news");
+  return res.json();
+}
+
+export async function getLiveStats(): Promise<LiveStats> {
+  const res = await fetch(`${API_BASE}/live/stats`);
+  if (!res.ok) throw new Error("Failed to fetch live stats");
+  return res.json();
+}
+
 export async function getSimilar(
   newsId: string,
   topK  : number = 10

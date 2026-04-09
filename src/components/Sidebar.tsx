@@ -129,21 +129,34 @@ export function Sidebar() {
                         tracking-wider font-medium mb-3">
             Fusion Weights
           </p>
-          <div className="flex h-5 rounded-full overflow-hidden mb-2">
+
+          {/* Research mode */}
+          <p className="text-slate-400 text-xs mb-1.5 font-medium">
+            🔬 Research (MIND)
+          </p>
+          <div className="flex h-4 rounded-full overflow-hidden mb-1.5">
             <div className="bg-blue-500"    style={{ width: "60%" }} />
             <div className="bg-emerald-500" style={{ width: "40%" }} />
           </div>
-          <div className="flex justify-between text-xs">
-            <span className="text-blue-600 font-medium">
-              Semantic 60%
-            </span>
-            <span className="text-emerald-600 font-medium">
-              KG 40%
-            </span>
+          <div className="flex justify-between text-xs mb-3">
+            <span className="text-blue-600 font-medium">Semantic 60%</span>
+            <span className="text-emerald-600 font-medium">KG 40%</span>
           </div>
-          <p className="text-slate-400 text-xs mt-1.5">
-            Trend excluded — AUC 0.599
+
+          {/* Live mode */}
+          <p className="text-slate-400 text-xs mb-1.5 font-medium">
+            📡 Live (NewsAPI)
           </p>
+          <div className="flex h-4 rounded-full overflow-hidden mb-1.5">
+            <div className="bg-blue-500"    style={{ width: "60%" }} />
+            <div className="bg-emerald-500" style={{ width: "30%" }} />
+            <div className="bg-amber-400"   style={{ width: "10%" }} />
+          </div>
+          <div className="flex justify-between text-xs">
+            <span className="text-blue-600 font-medium">Sem 60%</span>
+            <span className="text-emerald-600 font-medium">KG 30%</span>
+            <span className="text-amber-600 font-medium">Trend 10%</span>
+          </div>
         </div>
 
         <div className="border-t border-slate-200" />
